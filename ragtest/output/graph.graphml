@@ -1,0 +1,367 @@
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d0" for="edge" attr.name="weight" attr.type="double" />
+  <graph edgedefault="undirected">
+    <node id="INTERNATIONAL CRICKET COUNCIL" />
+    <node id="MARYLEBONE CRICKET CLUB" />
+    <node id="AUSTRALIA" />
+    <node id="SOUTH ASIA" />
+    <node id="SOUTH EAST ENGLAND" />
+    <node id="BRITISH EMPIRE" />
+    <node id="HARRY ALTHAM" />
+    <node id="JOHN DERRICK" />
+    <node id="RANDLE COTGRAVE" />
+    <node id="SAMUEL JOHNSON" />
+    <node id="COUNTY OF FLANDERS" />
+    <node id="SURREY" />
+    <node id="MIDDLE DUTCH" />
+    <node id="ALAMANIA" />
+    <node id="BONN UNIVERSITY" />
+    <node id="HOCKEY" />
+    <node id="WICKET" />
+    <node id="SIDLESHAM" />
+    <node id="BARTHOLOMEW WYATT" />
+    <node id="CHEVENING" />
+    <node id="JASPER VINALL" />
+    <node id="SUSSEX" />
+    <node id="OXFORD UNIVERSITY" />
+    <node id="ENGLAND" />
+    <node id="HAMBLEDON CLUB" />
+    <node id="LORD'S OLD GROUND" />
+    <node id="SUSSEX COUNTY CLUB" />
+    <node id="W. G. GRACE" />
+    <node id="DON BRADMAN" />
+    <node id="NEW ZEALAND" />
+    <node id="INDIA" />
+    <node id="PAKISTAN" />
+    <node id="PITCH" />
+    <node id="SQUARE LEG" />
+    <node id="BALL" />
+    <node id="BATTER" />
+    <node id="BOWLER" />
+    <node id="WICK-KEEPER" />
+    <node id="FIRST SLIP" />
+    <node id="OVER" />
+    <node id="INNINGS" />
+    <node id="CRICKET" />
+    <node id="BOUNDARY" />
+    <node id="FIELDER" />
+    <node id="SACHIN TENDULKAR" />
+    <node id="UMPIRE" />
+    <node id="BATSMAN" />
+    <node id="HELMET" />
+    <node id="DELIVERY" />
+    <node id="WICKET-KEEPER" />
+    <node id="PACEMEN" />
+    <node id="SPINNERS" />
+    <node id="MEDIUM-PACED SEAMERS" />
+    <node id="LEG GUARDS" />
+    <node id="CAPTAIN" />
+    <node id="LAWS" />
+    <node id="MATCH" />
+    <node id="RESULT" />
+    <node id="SCORER" />
+    <node id="ADLAIDE OVAL" />
+    <node id="ASHES TEST" />
+    <node id="LORD'S" />
+    <node id="LAWS OF CRICKET" />
+    <node id="SPIRIT OF CRICKET" />
+    <node id="WOMEN'S CRICKET COUNCIL" />
+    <node id="MITHALI RAJ" />
+    <node id="ICC WOMEN'S RANKINGS" />
+    <node id="THE ASHES" />
+    <node id="TEST CRICKET" />
+    <node id="FIRST-CLASS CRICKET" />
+    <node id="LIMITED OVERS CRICKET" />
+    <node id="TWENTY20 CRICKET" />
+    <node id="ICC MEN'S CRICKET WORLD CUP" />
+    <node id="ICC T20 WORLD CUP" />
+    <node id="THE HUNDRED" />
+    <node id="ENGLAND AND WALES CRICKET BOARD" />
+    <node id="THE QUOIDE-AZAM TROPHY" />
+    <node id="THE CURRIE CUP" />
+    <node id="THE PREMIER TROPHY" />
+    <node id="THE SHELL SHIELD" />
+    <node id="THE LOGAN CUP" />
+    <node id="PROVINCIAL CHAMPIONSHIP" />
+    <node id="LIMITED OVERS" />
+    <node id="CRICKET IN FICTION" />
+    <node id="VILLAGE CRICKET" />
+    <node id="CLUB CRICKET" />
+    <node id="SCHOOLS CRICKET" />
+    <node id="Y.M.C.A. WOMEN PLAYING CRICKET" />
+    <node id="WILLIAM BLAKE" />
+    <node id="THE OLD BALTIMORE CRICKET CLUB" />
+    <node id="DERBY COUNTY" />
+    <node id="SHEFFIELD UNITED" />
+    <node id="ASTON VILLA" />
+    <node id="EVERTON" />
+    <node id="YORKSHIRE" />
+    <node id="SHEFFIELD CRICKET CLUB" />
+    <node id="HENRY CHADWICK" />
+    <node id="CLIPPER" />
+    <node id="BASEBALL" />
+    <node id="INDIAN PREMIER LEAGUE" />
+    <node id="PRO KABADDI LEAGUE" />
+    <edge source="INTERNATIONAL CRICKET COUNCIL" target="MARYLEBONE CRICKET CLUB">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="INTERNATIONAL CRICKET COUNCIL" target="AUSTRALIA">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="INTERNATIONAL CRICKET COUNCIL" target="WOMEN'S CRICKET COUNCIL">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="INTERNATIONAL CRICKET COUNCIL" target="MITHALI RAJ">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="INTERNATIONAL CRICKET COUNCIL" target="ICC WOMEN'S RANKINGS">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="MARYLEBONE CRICKET CLUB" target="HAMBLEDON CLUB">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="MARYLEBONE CRICKET CLUB" target="LORD'S OLD GROUND">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="AUSTRALIA" target="SOUTH ASIA">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="AUSTRALIA" target="DON BRADMAN">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="AUSTRALIA" target="ENGLAND">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="AUSTRALIA" target="NEW ZEALAND">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="AUSTRALIA" target="INDIA">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="AUSTRALIA" target="THE ASHES">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="SOUTH EAST ENGLAND" target="BRITISH EMPIRE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="HARRY ALTHAM" target="JOHN DERRICK">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="RANDLE COTGRAVE" target="SAMUEL JOHNSON">
+      <data key="d0">3.0</data>
+    </edge>
+    <edge source="COUNTY OF FLANDERS" target="SURREY">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="COUNTY OF FLANDERS" target="MIDDLE DUTCH">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="ALAMANIA" target="BONN UNIVERSITY">
+      <data key="d0">3.0</data>
+    </edge>
+    <edge source="HOCKEY" target="WICKET">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="WICKET" target="WICK-KEEPER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="WICKET" target="FIRST SLIP">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="WICKET" target="CRICKET">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="WICKET" target="BATTER">
+      <data key="d0">16.0</data>
+    </edge>
+    <edge source="WICKET" target="BOWLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="WICKET" target="BOUNDARY">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="WICKET" target="FIELDER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="WICKET" target="BALL">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SIDLESHAM" target="BARTHOLOMEW WYATT">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="CHEVENING" target="JASPER VINALL">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="CHEVENING" target="SUSSEX">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="OXFORD UNIVERSITY" target="ENGLAND">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="ENGLAND" target="SUSSEX COUNTY CLUB">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="ENGLAND" target="W. G. GRACE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="ENGLAND" target="THE ASHES">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="INDIA" target="PAKISTAN">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="PITCH" target="SQUARE LEG">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="PITCH" target="BOWLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="PITCH" target="BATTER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BALL" target="BATTER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BALL" target="BOWLER">
+      <data key="d0">17.0</data>
+    </edge>
+    <edge source="BALL" target="UMPIRE">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BALL" target="FIELDER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BALL" target="BATSMAN">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BATTER" target="BOUNDARY">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BATTER" target="FIELDER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BOWLER" target="CRICKET">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BOWLER" target="BATSMAN">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="OVER" target="INNINGS">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="CRICKET" target="SACHIN TENDULKAR">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="CRICKET" target="BATSMAN">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="CRICKET" target="UMPIRE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="CRICKET" target="SCORER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CRICKET" target="LORD'S">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="BOUNDARY" target="FIELDER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="UMPIRE" target="LAWS">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="UMPIRE" target="SCORER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BATSMAN" target="HELMET">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="DELIVERY" target="WICKET-KEEPER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="WICKET-KEEPER" target="MEDIUM-PACED SEAMERS">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="WICKET-KEEPER" target="LEG GUARDS">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="PACEMEN" target="SPINNERS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CAPTAIN" target="LAWS">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="MATCH" target="RESULT">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="ADLAIDE OVAL" target="ASHES TEST">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="LAWS OF CRICKET" target="SPIRIT OF CRICKET">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="WOMEN'S CRICKET COUNCIL" target="MITHALI RAJ">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="WOMEN'S CRICKET COUNCIL" target="ICC WOMEN'S RANKINGS">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="TEST CRICKET" target="FIRST-CLASS CRICKET">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="LIMITED OVERS CRICKET" target="TWENTY20 CRICKET">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="ICC MEN'S CRICKET WORLD CUP" target="ICC T20 WORLD CUP">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="THE HUNDRED" target="ENGLAND AND WALES CRICKET BOARD">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="THE QUOIDE-AZAM TROPHY" target="THE CURRIE CUP">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="THE PREMIER TROPHY" target="THE SHELL SHIELD">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="THE LOGAN CUP" target="PROVINCIAL CHAMPIONSHIP">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="LIMITED OVERS" target="CRICKET IN FICTION">
+      <data key="d0">3.0</data>
+    </edge>
+    <edge source="VILLAGE CRICKET" target="CLUB CRICKET">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="CLUB CRICKET" target="SCHOOLS CRICKET">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="Y.M.C.A. WOMEN PLAYING CRICKET" target="WILLIAM BLAKE">
+      <data key="d0">3.0</data>
+    </edge>
+    <edge source="THE OLD BALTIMORE CRICKET CLUB" target="DERBY COUNTY">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="THE OLD BALTIMORE CRICKET CLUB" target="SHEFFIELD UNITED">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="SHEFFIELD UNITED" target="YORKSHIRE">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="ASTON VILLA" target="EVERTON">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="YORKSHIRE" target="SHEFFIELD CRICKET CLUB">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="HENRY CHADWICK" target="CLIPPER">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="HENRY CHADWICK" target="BASEBALL">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="INDIAN PREMIER LEAGUE" target="PRO KABADDI LEAGUE">
+      <data key="d0">1.0</data>
+    </edge>
+  </graph>
+</graphml>

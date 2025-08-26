@@ -1,0 +1,1461 @@
+2025-08-13 18:20:14.0462 - INFO - graphrag.cli.index - Logging enabled at D:\Agentic_RAG\ragtest\logs\logs.txt
+2025-08-13 18:20:24.0703 - INFO - graphrag.index.validate_config - LLM Config Params Validated
+2025-08-13 18:20:28.0393 - INFO - graphrag.index.validate_config - Embedding LLM Config Params Validated
+2025-08-13 18:20:28.0393 - INFO - graphrag.cli.index - Starting pipeline run. False
+2025-08-13 18:20:28.0395 - INFO - graphrag.cli.index - Using default configuration: {
+    "root_dir": "D:\\Agentic_RAG\\ragtest",
+    "models": {
+        "default_chat_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "openai_chat",
+            "model": "llama3.1",
+            "encoding_model": "cl100k_base",
+            "api_base": "https://67453d5a4f10.ngrok-free.app/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": true,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "retry_strategy": "native",
+            "max_retries": 10,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 25,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        },
+        "default_embedding_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "openai_embedding",
+            "model": "nomic-embed-text",
+            "encoding_model": "cl100k_base",
+            "api_base": "https://67453d5a4f10.ngrok-free.app/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": true,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "retry_strategy": "native",
+            "max_retries": 10,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 25,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        }
+    },
+    "input": {
+        "storage": {
+            "type": "file",
+            "base_dir": "D:\\Agentic_RAG\\ragtest\\input",
+            "storage_account_blob_url": null,
+            "cosmosdb_account_url": null
+        },
+        "file_type": "text",
+        "encoding": "utf-8",
+        "file_pattern": ".*\\.txt$",
+        "file_filter": null,
+        "text_column": "text",
+        "title_column": null,
+        "metadata": null
+    },
+    "chunks": {
+        "size": 1200,
+        "overlap": 100,
+        "group_by_columns": [
+            "id"
+        ],
+        "strategy": "tokens",
+        "encoding_model": "cl100k_base",
+        "prepend_metadata": false,
+        "chunk_size_includes_metadata": false
+    },
+    "output": {
+        "type": "file",
+        "base_dir": "D:\\Agentic_RAG\\ragtest\\output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "outputs": null,
+    "update_index_output": {
+        "type": "file",
+        "base_dir": "D:\\Agentic_RAG\\ragtest\\update_output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "cache": {
+        "type": "file",
+        "base_dir": "cache",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "reporting": {
+        "type": "file",
+        "base_dir": "D:\\Agentic_RAG\\ragtest\\logs",
+        "storage_account_blob_url": null
+    },
+    "vector_store": {
+        "default_vector_store": {
+            "type": "lancedb",
+            "db_uri": "D:\\Agentic_RAG\\ragtest\\output\\lancedb",
+            "url": null,
+            "audience": null,
+            "container_name": "==== REDACTED ====",
+            "database_name": null,
+            "overwrite": true
+        }
+    },
+    "workflows": null,
+    "embed_text": {
+        "model_id": "default_embedding_model",
+        "vector_store_id": "default_vector_store",
+        "batch_size": 16,
+        "batch_max_tokens": 8191,
+        "names": [
+            "entity.description",
+            "community.full_content",
+            "text_unit.text"
+        ],
+        "strategy": null
+    },
+    "extract_graph": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_graph.txt",
+        "entity_types": [
+            "organization",
+            "person",
+            "geo",
+            "event"
+        ],
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "summarize_descriptions": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/summarize_descriptions.txt",
+        "max_length": 500,
+        "max_input_tokens": 4000,
+        "strategy": null
+    },
+    "extract_graph_nlp": {
+        "normalize_edge_weights": true,
+        "text_analyzer": {
+            "extractor_type": "regex_english",
+            "model_name": "en_core_web_md",
+            "max_word_length": 15,
+            "word_delimiter": " ",
+            "include_named_entities": true,
+            "exclude_nouns": [
+                "stuff",
+                "thing",
+                "things",
+                "bunch",
+                "bit",
+                "bits",
+                "people",
+                "person",
+                "okay",
+                "hey",
+                "hi",
+                "hello",
+                "laughter",
+                "oh"
+            ],
+            "exclude_entity_tags": [
+                "DATE"
+            ],
+            "exclude_pos_tags": [
+                "DET",
+                "PRON",
+                "INTJ",
+                "X"
+            ],
+            "noun_phrase_tags": [
+                "PROPN",
+                "NOUNS"
+            ],
+            "noun_phrase_grammars": {
+                "PROPN,PROPN": "PROPN",
+                "NOUN,NOUN": "NOUNS",
+                "NOUNS,NOUN": "NOUNS",
+                "ADJ,ADJ": "ADJ",
+                "ADJ,NOUN": "NOUNS"
+            }
+        },
+        "concurrent_requests": 25
+    },
+    "prune_graph": {
+        "min_node_freq": 2,
+        "max_node_freq_std": null,
+        "min_node_degree": 1,
+        "max_node_degree_std": null,
+        "min_edge_weight_pct": 40.0,
+        "remove_ego_nodes": true,
+        "lcc_only": false
+    },
+    "cluster_graph": {
+        "max_cluster_size": 10,
+        "use_lcc": true,
+        "seed": 3735928559
+    },
+    "extract_claims": {
+        "enabled": false,
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_claims.txt",
+        "description": "Any claims or facts that could be relevant to information discovery.",
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "community_reports": {
+        "model_id": "default_chat_model",
+        "graph_prompt": "prompts/community_report_graph.txt",
+        "text_prompt": "prompts/community_report_text.txt",
+        "max_length": 2000,
+        "max_input_length": 8000,
+        "strategy": null
+    },
+    "embed_graph": {
+        "enabled": false,
+        "dimensions": 1536,
+        "num_walks": 10,
+        "walk_length": 40,
+        "window_size": 2,
+        "iterations": 3,
+        "random_seed": 597832,
+        "use_lcc": true
+    },
+    "umap": {
+        "enabled": false
+    },
+    "snapshots": {
+        "embeddings": false,
+        "graphml": true,
+        "raw_graph": false
+    },
+    "local_search": {
+        "prompt": "prompts/local_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "text_unit_prop": 0.5,
+        "community_prop": 0.15,
+        "conversation_history_max_turns": 5,
+        "top_k_entities": 10,
+        "top_k_relationships": 10,
+        "max_context_tokens": 12000
+    },
+    "global_search": {
+        "map_prompt": "prompts/global_search_map_system_prompt.txt",
+        "reduce_prompt": "prompts/global_search_reduce_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "knowledge_prompt": "prompts/global_search_knowledge_system_prompt.txt",
+        "max_context_tokens": 12000,
+        "data_max_tokens": 12000,
+        "map_max_length": 1000,
+        "reduce_max_length": 2000,
+        "dynamic_search_threshold": 1,
+        "dynamic_search_keep_parent": false,
+        "dynamic_search_num_repeats": 1,
+        "dynamic_search_use_summary": false,
+        "dynamic_search_max_level": 2
+    },
+    "drift_search": {
+        "prompt": "prompts/drift_search_system_prompt.txt",
+        "reduce_prompt": "prompts/drift_search_reduce_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "data_max_tokens": 12000,
+        "reduce_max_tokens": null,
+        "reduce_temperature": 0,
+        "reduce_max_completion_tokens": null,
+        "concurrency": 32,
+        "drift_k_followups": 20,
+        "primer_folds": 5,
+        "primer_llm_max_tokens": 12000,
+        "n_depth": 3,
+        "local_search_text_unit_prop": 0.9,
+        "local_search_community_prop": 0.1,
+        "local_search_top_k_mapped_entities": 10,
+        "local_search_top_k_relationships": 10,
+        "local_search_max_data_tokens": 12000,
+        "local_search_temperature": 0,
+        "local_search_top_p": 1,
+        "local_search_n": 1,
+        "local_search_llm_max_gen_tokens": null,
+        "local_search_llm_max_gen_completion_tokens": null
+    },
+    "basic_search": {
+        "prompt": "prompts/basic_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "k": 10,
+        "max_context_tokens": 12000
+    }
+}
+2025-08-13 18:20:28.0400 - INFO - graphrag.api.index - Initializing indexing pipeline...
+2025-08-13 18:20:28.0401 - INFO - graphrag.index.workflows.factory - Creating pipeline with workflows: ['load_input_documents', 'create_base_text_units', 'create_final_documents', 'extract_graph', 'finalize_graph', 'extract_covariates', 'create_communities', 'create_final_text_units', 'create_community_reports', 'generate_text_embeddings']
+2025-08-13 18:20:28.0401 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at D:\Agentic_RAG\ragtest\input
+2025-08-13 18:20:28.0402 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at D:\Agentic_RAG\ragtest\output
+2025-08-13 18:20:28.0409 - INFO - graphrag.index.run.run_pipeline - Running standard indexing.
+2025-08-13 18:20:28.0414 - INFO - graphrag.index.run.run_pipeline - Executing pipeline...
+2025-08-13 18:20:28.0414 - INFO - graphrag.index.input.factory - loading input from root_dir=D:\Agentic_RAG\ragtest\input
+2025-08-13 18:20:28.0415 - INFO - graphrag.index.input.factory - Loading Input InputFileType.text
+2025-08-13 18:20:28.0416 - INFO - graphrag.storage.file_pipeline_storage - search D:\Agentic_RAG\ragtest\input for files matching .*\.txt$
+2025-08-13 18:20:28.0421 - INFO - graphrag.index.input.util - Found 1 InputFileType.text files, loading 1
+2025-08-13 18:20:28.0422 - INFO - graphrag.index.input.util - Total number of unfiltered InputFileType.text rows: 1
+2025-08-13 18:20:28.0423 - INFO - graphrag.index.workflows.load_input_documents - Final # of rows loaded: 1
+2025-08-13 18:20:28.0435 - INFO - graphrag.api.index - Workflow load_input_documents completed successfully
+2025-08-13 18:20:28.0444 - INFO - graphrag.index.workflows.create_base_text_units - Workflow started: create_base_text_units
+2025-08-13 18:20:28.0445 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-08-13 18:20:28.0483 - INFO - graphrag.index.workflows.create_base_text_units - Starting chunking process for 1 documents
+2025-08-13 18:20:28.0503 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  1/1
+2025-08-13 18:20:28.0509 - INFO - graphrag.index.workflows.create_base_text_units - Workflow completed: create_base_text_units
+2025-08-13 18:20:28.0509 - INFO - graphrag.api.index - Workflow create_base_text_units completed successfully
+2025-08-13 18:20:28.0514 - INFO - graphrag.index.workflows.create_final_documents - Workflow started: create_final_documents
+2025-08-13 18:20:28.0515 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-08-13 18:20:28.0520 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-08-13 18:20:28.0557 - INFO - graphrag.index.workflows.create_final_documents - Workflow completed: create_final_documents
+2025-08-13 18:20:28.0558 - INFO - graphrag.api.index - Workflow create_final_documents completed successfully
+2025-08-13 18:20:28.0564 - INFO - graphrag.index.workflows.extract_graph - Workflow started: extract_graph
+2025-08-13 18:20:28.0565 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-08-13 18:20:28.0792 - INFO - graphrag.logger.progress - extract graph progress: 1/14
+2025-08-13 18:20:28.0793 - INFO - graphrag.logger.progress - extract graph progress: 2/14
+2025-08-13 18:20:28.0794 - INFO - graphrag.logger.progress - extract graph progress: 3/14
+2025-08-13 18:20:28.0795 - INFO - graphrag.logger.progress - extract graph progress: 4/14
+2025-08-13 18:20:28.0796 - INFO - graphrag.logger.progress - extract graph progress: 5/14
+2025-08-13 18:20:28.0797 - INFO - graphrag.logger.progress - extract graph progress: 6/14
+2025-08-13 18:20:28.0798 - INFO - graphrag.logger.progress - extract graph progress: 7/14
+2025-08-13 18:20:28.0800 - INFO - graphrag.logger.progress - extract graph progress: 8/14
+2025-08-13 18:20:28.0801 - INFO - graphrag.logger.progress - extract graph progress: 9/14
+2025-08-13 18:20:28.0802 - INFO - graphrag.logger.progress - extract graph progress: 10/14
+2025-08-13 18:20:28.0803 - INFO - graphrag.logger.progress - extract graph progress: 11/14
+2025-08-13 18:20:28.0805 - INFO - graphrag.logger.progress - extract graph progress: 12/14
+2025-08-13 18:20:28.0807 - INFO - graphrag.logger.progress - extract graph progress: 13/14
+2025-08-13 18:20:28.0824 - INFO - graphrag.logger.progress - extract graph progress: 14/14
+2025-08-13 18:20:29.0007 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 1/241
+2025-08-13 18:20:29.0008 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 2/241
+2025-08-13 18:20:29.0008 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 3/241
+2025-08-13 18:20:29.0009 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 4/241
+2025-08-13 18:20:29.0009 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 5/241
+2025-08-13 18:20:29.0010 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 6/241
+2025-08-13 18:20:29.0010 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 7/241
+2025-08-13 18:20:29.0010 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 8/241
+2025-08-13 18:20:29.0010 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 9/241
+2025-08-13 18:20:29.0010 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 10/241
+2025-08-13 18:20:29.0011 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 11/241
+2025-08-13 18:20:29.0011 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 12/241
+2025-08-13 18:20:29.0011 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 13/241
+2025-08-13 18:20:29.0011 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 14/241
+2025-08-13 18:20:29.0011 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 15/241
+2025-08-13 18:20:29.0012 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 16/241
+2025-08-13 18:20:29.0012 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 17/241
+2025-08-13 18:20:29.0012 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 18/241
+2025-08-13 18:20:29.0012 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 19/241
+2025-08-13 18:20:29.0012 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 20/241
+2025-08-13 18:20:29.0012 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 21/241
+2025-08-13 18:20:29.0012 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 22/241
+2025-08-13 18:20:29.0012 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 23/241
+2025-08-13 18:20:29.0013 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 24/241
+2025-08-13 18:20:29.0013 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 25/241
+2025-08-13 18:20:29.0013 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 26/241
+2025-08-13 18:20:29.0014 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 27/241
+2025-08-13 18:20:29.0014 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 28/241
+2025-08-13 18:20:29.0014 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 29/241
+2025-08-13 18:20:29.0014 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 30/241
+2025-08-13 18:20:29.0015 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 31/241
+2025-08-13 18:20:29.0016 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 32/241
+2025-08-13 18:20:29.0016 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 33/241
+2025-08-13 18:20:29.0017 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 34/241
+2025-08-13 18:20:29.0017 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 35/241
+2025-08-13 18:20:29.0017 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 36/241
+2025-08-13 18:20:29.0017 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 37/241
+2025-08-13 18:20:29.0017 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 38/241
+2025-08-13 18:20:29.0018 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 39/241
+2025-08-13 18:20:29.0018 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 40/241
+2025-08-13 18:20:29.0018 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 41/241
+2025-08-13 18:20:29.0018 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 42/241
+2025-08-13 18:20:29.0018 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 43/241
+2025-08-13 18:20:29.0019 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 44/241
+2025-08-13 18:20:29.0020 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 45/241
+2025-08-13 18:20:29.0020 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 46/241
+2025-08-13 18:20:29.0020 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 47/241
+2025-08-13 18:20:29.0020 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 48/241
+2025-08-13 18:20:29.0020 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 49/241
+2025-08-13 18:20:29.0021 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 50/241
+2025-08-13 18:20:29.0021 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 51/241
+2025-08-13 18:20:29.0021 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 52/241
+2025-08-13 18:20:29.0022 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 53/241
+2025-08-13 18:20:29.0022 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 54/241
+2025-08-13 18:20:29.0022 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 55/241
+2025-08-13 18:20:29.0022 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 56/241
+2025-08-13 18:20:29.0022 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 57/241
+2025-08-13 18:20:29.0023 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 58/241
+2025-08-13 18:20:29.0023 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 59/241
+2025-08-13 18:20:29.0024 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 60/241
+2025-08-13 18:20:29.0024 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 61/241
+2025-08-13 18:20:29.0024 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 62/241
+2025-08-13 18:20:29.0024 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 63/241
+2025-08-13 18:20:29.0024 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 64/241
+2025-08-13 18:20:29.0024 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 65/241
+2025-08-13 18:20:29.0025 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 66/241
+2025-08-13 18:20:29.0025 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 67/241
+2025-08-13 18:20:29.0025 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 68/241
+2025-08-13 18:20:29.0025 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 69/241
+2025-08-13 18:20:29.0025 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 70/241
+2025-08-13 18:20:29.0025 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 71/241
+2025-08-13 18:20:29.0025 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 72/241
+2025-08-13 18:20:29.0026 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 73/241
+2025-08-13 18:20:29.0026 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 74/241
+2025-08-13 18:20:29.0026 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 75/241
+2025-08-13 18:20:29.0026 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 76/241
+2025-08-13 18:20:29.0026 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 77/241
+2025-08-13 18:20:29.0026 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 78/241
+2025-08-13 18:20:29.0027 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 79/241
+2025-08-13 18:20:29.0027 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 80/241
+2025-08-13 18:20:29.0027 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 81/241
+2025-08-13 18:20:29.0027 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 82/241
+2025-08-13 18:20:29.0027 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 83/241
+2025-08-13 18:20:29.0028 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 84/241
+2025-08-13 18:20:29.0028 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 85/241
+2025-08-13 18:20:29.0028 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 86/241
+2025-08-13 18:20:29.0028 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 87/241
+2025-08-13 18:20:29.0028 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 88/241
+2025-08-13 18:20:29.0028 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 89/241
+2025-08-13 18:20:29.0029 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 90/241
+2025-08-13 18:20:29.0029 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 91/241
+2025-08-13 18:20:29.0029 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 92/241
+2025-08-13 18:20:29.0029 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 93/241
+2025-08-13 18:20:29.0029 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 94/241
+2025-08-13 18:20:29.0030 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 95/241
+2025-08-13 18:20:29.0030 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 96/241
+2025-08-13 18:20:29.0030 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 97/241
+2025-08-13 18:20:29.0030 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 98/241
+2025-08-13 18:20:29.0031 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 99/241
+2025-08-13 18:20:29.0031 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 100/241
+2025-08-13 18:20:29.0031 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 101/241
+2025-08-13 18:20:29.0031 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 102/241
+2025-08-13 18:20:29.0032 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 103/241
+2025-08-13 18:20:29.0032 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 104/241
+2025-08-13 18:20:29.0032 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 105/241
+2025-08-13 18:20:29.0032 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 106/241
+2025-08-13 18:20:29.0032 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 107/241
+2025-08-13 18:20:29.0032 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 108/241
+2025-08-13 18:20:29.0033 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 109/241
+2025-08-13 18:20:29.0033 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 110/241
+2025-08-13 18:20:29.0033 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 111/241
+2025-08-13 18:20:29.0033 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 112/241
+2025-08-13 18:20:29.0033 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 113/241
+2025-08-13 18:20:29.0033 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 114/241
+2025-08-13 18:20:29.0034 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 115/241
+2025-08-13 18:20:29.0034 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 116/241
+2025-08-13 18:20:29.0034 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 117/241
+2025-08-13 18:20:29.0034 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 118/241
+2025-08-13 18:20:29.0034 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 119/241
+2025-08-13 18:20:29.0035 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 120/241
+2025-08-13 18:20:29.0035 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 121/241
+2025-08-13 18:20:29.0035 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 122/241
+2025-08-13 18:20:29.0036 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 123/241
+2025-08-13 18:20:29.0036 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 124/241
+2025-08-13 18:20:29.0036 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 125/241
+2025-08-13 18:20:29.0036 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 126/241
+2025-08-13 18:20:29.0036 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 127/241
+2025-08-13 18:20:29.0036 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 128/241
+2025-08-13 18:20:29.0036 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 129/241
+2025-08-13 18:20:29.0037 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 130/241
+2025-08-13 18:20:29.0037 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 131/241
+2025-08-13 18:20:29.0037 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 132/241
+2025-08-13 18:20:29.0037 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 133/241
+2025-08-13 18:20:29.0037 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 134/241
+2025-08-13 18:20:29.0038 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 135/241
+2025-08-13 18:20:29.0038 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 136/241
+2025-08-13 18:20:29.0057 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 137/241
+2025-08-13 18:20:29.0059 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 138/241
+2025-08-13 18:20:29.0062 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 139/241
+2025-08-13 18:20:29.0064 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 140/241
+2025-08-13 18:20:29.0065 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 141/241
+2025-08-13 18:20:29.0066 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 142/241
+2025-08-13 18:20:29.0067 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 143/241
+2025-08-13 18:20:29.0067 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 144/241
+2025-08-13 18:20:29.0068 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 145/241
+2025-08-13 18:20:29.0068 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 146/241
+2025-08-13 18:20:29.0069 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 147/241
+2025-08-13 18:20:29.0069 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 148/241
+2025-08-13 18:20:29.0069 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 149/241
+2025-08-13 18:20:29.0069 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 150/241
+2025-08-13 18:20:29.0070 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 151/241
+2025-08-13 18:20:29.0071 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 152/241
+2025-08-13 18:20:29.0071 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 153/241
+2025-08-13 18:20:29.0071 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 154/241
+2025-08-13 18:20:29.0071 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 155/241
+2025-08-13 18:20:29.0071 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 156/241
+2025-08-13 18:20:29.0071 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 157/241
+2025-08-13 18:20:29.0072 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 158/241
+2025-08-13 18:20:29.0072 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 159/241
+2025-08-13 18:20:29.0072 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 160/241
+2025-08-13 18:20:29.0072 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 161/241
+2025-08-13 18:20:29.0072 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 162/241
+2025-08-13 18:20:29.0072 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 163/241
+2025-08-13 18:20:29.0073 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 164/241
+2025-08-13 18:20:29.0073 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 165/241
+2025-08-13 18:20:29.0073 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 166/241
+2025-08-13 18:20:29.0073 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 167/241
+2025-08-13 18:20:29.0073 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 168/241
+2025-08-13 18:20:29.0073 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 169/241
+2025-08-13 18:20:29.0073 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 170/241
+2025-08-13 18:20:29.0073 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 171/241
+2025-08-13 18:20:29.0073 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 172/241
+2025-08-13 18:20:29.0073 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 173/241
+2025-08-13 18:20:29.0073 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 174/241
+2025-08-13 18:20:29.0074 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 175/241
+2025-08-13 18:20:29.0074 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 176/241
+2025-08-13 18:20:29.0074 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 177/241
+2025-08-13 18:20:29.0074 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 178/241
+2025-08-13 18:20:29.0074 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 179/241
+2025-08-13 18:20:29.0074 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 180/241
+2025-08-13 18:20:29.0074 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 181/241
+2025-08-13 18:20:29.0075 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 182/241
+2025-08-13 18:20:29.0075 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 183/241
+2025-08-13 18:20:29.0075 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 184/241
+2025-08-13 18:20:29.0076 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 185/241
+2025-08-13 18:20:29.0076 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 186/241
+2025-08-13 18:20:29.0076 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 187/241
+2025-08-13 18:20:29.0076 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 188/241
+2025-08-13 18:20:29.0076 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 189/241
+2025-08-13 18:20:29.0076 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 190/241
+2025-08-13 18:20:29.0076 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 191/241
+2025-08-13 18:20:29.0077 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 192/241
+2025-08-13 18:20:29.0077 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 193/241
+2025-08-13 18:20:29.0077 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 194/241
+2025-08-13 18:20:29.0077 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 195/241
+2025-08-13 18:20:29.0077 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 196/241
+2025-08-13 18:20:29.0078 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 197/241
+2025-08-13 18:20:29.0078 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 198/241
+2025-08-13 18:20:29.0078 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 199/241
+2025-08-13 18:20:29.0078 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 200/241
+2025-08-13 18:20:29.0078 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 201/241
+2025-08-13 18:20:29.0078 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 202/241
+2025-08-13 18:20:29.0078 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 203/241
+2025-08-13 18:20:29.0078 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 204/241
+2025-08-13 18:20:29.0078 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 205/241
+2025-08-13 18:20:29.0078 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 206/241
+2025-08-13 18:20:29.0079 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 207/241
+2025-08-13 18:20:29.0079 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 208/241
+2025-08-13 18:20:29.0079 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 209/241
+2025-08-13 18:20:29.0079 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 210/241
+2025-08-13 18:20:29.0079 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 211/241
+2025-08-13 18:20:29.0079 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 212/241
+2025-08-13 18:20:29.0079 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 213/241
+2025-08-13 18:20:29.0080 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 214/241
+2025-08-13 18:20:29.0080 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 215/241
+2025-08-13 18:20:29.0081 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 216/241
+2025-08-13 18:20:29.0081 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 217/241
+2025-08-13 18:20:29.0081 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 218/241
+2025-08-13 18:20:29.0081 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 219/241
+2025-08-13 18:20:29.0082 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 220/241
+2025-08-13 18:20:29.0082 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 221/241
+2025-08-13 18:20:29.0082 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 222/241
+2025-08-13 18:20:29.0082 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 223/241
+2025-08-13 18:20:29.0083 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 224/241
+2025-08-13 18:20:29.0083 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 225/241
+2025-08-13 18:20:29.0083 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 226/241
+2025-08-13 18:20:29.0083 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 227/241
+2025-08-13 18:20:29.0083 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 228/241
+2025-08-13 18:20:29.0083 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 229/241
+2025-08-13 18:20:29.0083 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 230/241
+2025-08-13 18:20:29.0084 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 231/241
+2025-08-13 18:20:29.0084 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 232/241
+2025-08-13 18:20:29.0084 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 233/241
+2025-08-13 18:20:29.0084 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 234/241
+2025-08-13 18:20:29.0084 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 235/241
+2025-08-13 18:20:29.0084 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 236/241
+2025-08-13 18:20:29.0085 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 237/241
+2025-08-13 18:20:29.0085 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 238/241
+2025-08-13 18:20:29.0085 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 239/241
+2025-08-13 18:20:29.0095 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 240/241
+2025-08-13 18:20:29.0103 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 241/241
+2025-08-13 18:20:29.0112 - INFO - graphrag.index.workflows.extract_graph - Workflow completed: extract_graph
+2025-08-13 18:20:29.0112 - INFO - graphrag.api.index - Workflow extract_graph completed successfully
+2025-08-13 18:20:29.0125 - INFO - graphrag.index.workflows.finalize_graph - Workflow started: finalize_graph
+2025-08-13 18:20:29.0126 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-13 18:20:29.0153 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-13 18:20:29.0216 - INFO - graphrag.index.workflows.finalize_graph - Workflow completed: finalize_graph
+2025-08-13 18:20:29.0217 - INFO - graphrag.api.index - Workflow finalize_graph completed successfully
+2025-08-13 18:20:29.0234 - INFO - graphrag.index.workflows.extract_covariates - Workflow started: extract_covariates
+2025-08-13 18:20:29.0235 - INFO - graphrag.index.workflows.extract_covariates - Workflow completed: extract_covariates
+2025-08-13 18:20:29.0235 - INFO - graphrag.api.index - Workflow extract_covariates completed successfully
+2025-08-13 18:20:29.0236 - INFO - graphrag.index.workflows.create_communities - Workflow started: create_communities
+2025-08-13 18:20:29.0237 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-13 18:20:29.0266 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-13 18:20:29.0328 - INFO - graphrag.index.workflows.create_communities - Workflow completed: create_communities
+2025-08-13 18:20:29.0328 - INFO - graphrag.api.index - Workflow create_communities completed successfully
+2025-08-13 18:20:29.0342 - INFO - graphrag.index.workflows.create_final_text_units - Workflow started: create_final_text_units
+2025-08-13 18:20:29.0343 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-08-13 18:20:29.0353 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-13 18:20:29.0369 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-13 18:20:29.0422 - INFO - graphrag.index.workflows.create_final_text_units - Workflow completed: create_final_text_units
+2025-08-13 18:20:29.0423 - INFO - graphrag.api.index - Workflow create_final_text_units completed successfully
+2025-08-13 18:20:29.0438 - INFO - graphrag.index.workflows.create_community_reports - Workflow started: create_community_reports
+2025-08-13 18:20:29.0438 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-13 18:20:29.0442 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-13 18:20:29.0447 - INFO - graphrag.utils.storage - reading table from storage: communities.parquet
+2025-08-13 18:20:29.0480 - INFO - graphrag.index.operations.summarize_communities.graph_context.context_builder - Number of nodes at level=0 => 20
+2025-08-13 18:20:56.0733 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 1/3
+2025-08-13 18:21:23.0995 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 2/3
+2025-08-13 18:22:03.0296 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 3/3
+2025-08-13 18:22:03.0311 - INFO - graphrag.index.workflows.create_community_reports - Workflow completed: create_community_reports
+2025-08-13 18:22:03.0311 - INFO - graphrag.api.index - Workflow create_community_reports completed successfully
+2025-08-13 18:22:03.0332 - INFO - graphrag.index.workflows.generate_text_embeddings - Workflow started: generate_text_embeddings
+2025-08-13 18:22:03.0334 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-08-13 18:22:03.0364 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-13 18:22:03.0374 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-08-13 18:22:03.0402 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-13 18:22:03.0413 - INFO - graphrag.utils.storage - reading table from storage: community_reports.parquet
+2025-08-13 18:22:03.0446 - INFO - graphrag.index.workflows.generate_text_embeddings - Creating embeddings
+2025-08-13 18:22:03.0447 - INFO - graphrag.index.operations.embed_text.embed_text - using vector store lancedb with container_name default for embedding entity.description: default-entity-description
+2025-08-13 18:22:03.0468 - INFO - graphrag.index.operations.embed_text.embed_text - uploading text embeddings batch 1/1 of size 500 to vector store
+2025-08-13 18:22:03.0658 - INFO - graphrag.index.operations.embed_text.strategies.openai - embedding 141 inputs via 141 snippets using 9 batches. max_batch_size=16, batch_max_tokens=8191
+2025-08-13 18:22:05.0329 - INFO - graphrag.logger.progress - generate embeddings progress: 1/9
+2025-08-13 18:22:05.0534 - INFO - graphrag.logger.progress - generate embeddings progress: 2/9
+2025-08-13 18:22:05.0935 - INFO - graphrag.logger.progress - generate embeddings progress: 3/9
+2025-08-13 18:22:05.0936 - INFO - graphrag.logger.progress - generate embeddings progress: 4/9
+2025-08-13 18:22:06.0250 - INFO - graphrag.logger.progress - generate embeddings progress: 5/9
+2025-08-13 18:22:06.0499 - INFO - graphrag.logger.progress - generate embeddings progress: 6/9
+2025-08-13 18:22:06.0803 - INFO - graphrag.logger.progress - generate embeddings progress: 7/9
+2025-08-13 18:22:07.0026 - INFO - graphrag.logger.progress - generate embeddings progress: 8/9
+2025-08-13 18:22:07.0350 - INFO - graphrag.logger.progress - generate embeddings progress: 9/9
+2025-08-13 18:22:07.0454 - INFO - graphrag.index.operations.embed_text.embed_text - using vector store lancedb with container_name default for embedding community.full_content: default-community-full_content
+2025-08-13 18:22:07.0457 - INFO - graphrag.index.operations.embed_text.embed_text - uploading text embeddings batch 1/1 of size 500 to vector store
+2025-08-13 18:22:07.0461 - INFO - graphrag.index.operations.embed_text.strategies.openai - embedding 3 inputs via 3 snippets using 1 batches. max_batch_size=16, batch_max_tokens=8191
+2025-08-13 18:22:08.0001 - INFO - graphrag.logger.progress - generate embeddings progress: 1/1
+2025-08-13 18:22:08.0036 - INFO - graphrag.index.operations.embed_text.embed_text - using vector store lancedb with container_name default for embedding text_unit.text: default-text_unit-text
+2025-08-13 18:22:08.0039 - INFO - graphrag.index.operations.embed_text.embed_text - uploading text embeddings batch 1/1 of size 500 to vector store
+2025-08-13 18:22:08.0065 - INFO - graphrag.index.operations.embed_text.strategies.openai - embedding 14 inputs via 14 snippets using 3 batches. max_batch_size=16, batch_max_tokens=8191
+2025-08-13 18:22:08.0645 - INFO - graphrag.logger.progress - generate embeddings progress: 1/3
+2025-08-13 18:22:09.0448 - INFO - graphrag.logger.progress - generate embeddings progress: 2/3
+2025-08-13 18:22:09.0564 - INFO - graphrag.logger.progress - generate embeddings progress: 3/3
+2025-08-13 18:22:09.0603 - INFO - graphrag.index.workflows.generate_text_embeddings - Workflow completed: generate_text_embeddings
+2025-08-13 18:22:09.0603 - INFO - graphrag.api.index - Workflow generate_text_embeddings completed successfully
+2025-08-13 18:22:09.0629 - INFO - graphrag.index.run.run_pipeline - Indexing pipeline complete.
+2025-08-13 18:22:09.0634 - INFO - graphrag.cli.index - All workflows completed successfully.
+2025-08-13 18:26:09.0897 - INFO - graphrag.cli.query - Local Search Response:
+According to the data, a cricket team typically consists of 11 players.
+
+This is supported by multiple data references [Data: Reports (2), Entities (69); Relationships (+more)].
+
+The 11 players on a cricket team include:
+
+* The wicket-keeper (also known as the "keeper")
+* The captain
+* Specialist batters (5 or 6)
+* Specialist bowlers (4 or 5)
+
+These roles are described in more detail in the Reports dataset, specifically in the section on "Specialist roles" [Data: Reports (2)].
+
+The number of players on a cricket team is also mentioned in the Entities dataset, where it is stated that the CAPTAIN entity has 1 relationship with the LAWS entity [Data: Entities (69); Relationships (+more)].
+
+Overall, while there may be some variations depending on the specific type of match or format being played, 11 players are generally considered to be the standard number for a cricket team.
+2025-08-13 18:33:07.0078 - INFO - graphrag.cli.query - Local Search Response:
+In baseball, the two main objectives of the fielding team (also known as the defense) are:
+
+1. **Prevent runs from scoring**: The primary goal is to prevent the opposing team's batters from reaching base and scoring runs.
+2. **Record putouts and assists**: The secondary objective is to record putouts (when a fielder catches or tags a batter or runner with the ball) and assists (when a fielder throws the ball to another fielder, who then records an out).
+
+By achieving these objectives, the fielding team aims to limit the opposing team's scoring opportunities and ultimately win the game.
+2025-08-13 18:35:50.0723 - INFO - graphrag.cli.query - Global Search Response:
+**Fielding Team Objectives**
+==========================
+
+The primary objective of the fielding team is to prevent runs from being scored by the batting team, which can be achieved by catching or running out batsmen. This is a crucial aspect of the game, as it directly impacts the outcome of the match.
+
+Another key objective of the fielding team is to dismiss batsmen and take wickets, which can be done through various means such as bowling, catching, or run-outs. Dismissing batsmen not only prevents them from scoring runs but also gives the opposing team a chance to bat again, potentially changing the momentum of the game.
+
+**Key Data References**
+------------------------
+
+* Reports (1, 3) highlight the importance of preventing runs from being scored by the batting team.
+* Reports (2, 7) emphasize the need for dismissing batsmen and taking wickets through various means.
+2025-08-13 20:42:59.0691 - INFO - graphrag.cli.query - Global Search Response:
+**Fundamental Player Roles in Cricket**
+=====================================
+
+The analysis reveals that there are three key player roles that are directly connected to the central 'CRICKET' node in the graph. These roles play a crucial part in the game and are essential for its smooth conduct.
+
+### 1. **SCORER**
+
+The SCORER is responsible for recording the runs and dismissals during the game. They are directly connected to the CRICKET node through various relationships, such as Cricket being recorded by the SCORER (CRICKET). [Data: Reports (2, 7)]
+
+### 2. **UMPIRE**
+
+The UMPIRE plays a vital role in maintaining the integrity of the game by ensuring that all rules are adhered to fairly and consistently. They are directly connected to the CRICKET node through various relationships, such as Cricket being played with a wicket (WICKET) and Cricket being recorded by the SCORER (CRICKET). [Data: Reports (2, 7)]
+
+### 3. **CAPTAIN**
+
+The CAPTAIN is the leader of a cricket team, responsible for making strategic decisions. They are directly connected to the CRICKET node through various relationships, such as The captain is responsible for ensuring that their team conducts themselves within the spirit and traditions of the game as well as within the Laws (LAWS). [Data: Reports (2)]
+
+These three roles are fundamental to the game of cricket and play a crucial part in its conduct. They are directly connected to the central 'CRICKET' node, highlighting their importance in the game.
+
+**Additional Information**
+-------------------------
+
+There may be other player roles that are indirectly connected to the CRICKET node or have relationships with these three key roles. However, based on the analysis, these three roles are the most directly connected and fundamental to the game of cricket.
+2025-08-13 20:45:08.0137 - INFO - graphrag.cli.query - Global Search Response:
+**Connection Between CRICKET and BASEBALL**
+=============================================
+
+After analyzing the provided data tables, we found that there is no direct connection between 'CRICKET' and 'BASEBALL'. However, there is an indirect connection through the sport of HOCKEY.
+
+**Hockey as a Connection Point**
+-------------------------------
+
+According to Analyst 1's report with an importance score of 80, there is a mention of 'HOCKEY' being related to the name 'cricket' due to similarities in equipment [Data: Reports (1)]. This suggests that HOCKEY may be a common thread between CRICKET and other sports.
+
+**Indirect Connection to BASEBALL**
+---------------------------------
+
+While Analyst 1's report with an importance score of 40 does not explicitly state a connection between HOCKEY and CRICKET, it is inferred that there could be some indirect connection or similarity between the two sports [Data: Reports (0)]. However, this inference does not provide concrete evidence for a direct connection to BASEBALL.
+
+**Conclusion**
+----------
+
+In conclusion, while there is no direct connection between 'CRICKET' and 'BASEBALL', HOCKEY may serve as an indirect connection point. Further analysis would be required to establish a more direct link between CRICKET and BASEBALL.
+
+**Data References**
+-------------------
+
+* Reports (1) - Mention of HOCKEY being related to the name 'cricket'
+* Reports (0) - Inference of indirect connection or similarity between HOCKEY and CRICKET
+2025-08-13 21:01:53.0640 - INFO - graphrag.cli.query - Global Search Response:
+**Fundamental Player Roles in Cricket**
+=====================================
+
+The analysis reveals that there are three key player roles that are directly connected to the central 'CRICKET' node in the graph. These roles play a crucial part in the game and are essential for its smooth conduct.
+
+### 1. **SCORER**
+
+The SCORER is responsible for recording the runs and dismissals during the game. They are directly connected to the CRICKET node through various relationships, such as Cricket being recorded by the SCORER (CRICKET). [Data: Reports (2, 7)]
+
+### 2. **UMPIRE**
+
+The UMPIRE plays a vital role in maintaining the integrity of the game by ensuring that all rules are adhered to fairly and consistently. They are directly connected to the CRICKET node through various relationships, such as Cricket being played with a wicket (WICKET) and Cricket being recorded by the SCORER (CRICKET). [Data: Reports (2, 7)]
+
+### 3. **CAPTAIN**
+
+The CAPTAIN is the leader of a cricket team, responsible for making strategic decisions. They are directly connected to the CRICKET node through various relationships, such as The captain is responsible for ensuring that their team conducts themselves within the spirit and traditions of the game as well as within the Laws (LAWS). [Data: Reports (2)]
+
+These three roles are fundamental to the game of cricket and play a crucial part in its conduct. They are directly connected to the central 'CRICKET' node, highlighting their importance in the game.
+
+**Additional Information**
+-------------------------
+
+There may be other player roles that are indirectly connected to the CRICKET node or have relationships with these three key roles. However, based on the analysis, these three roles are the most directly connected and fundamental to the game of cricket.
+2025-08-13 21:02:52.0889 - INFO - graphrag.cli.query - Local Search Response:
+I don’t have information on a specific graph with a ‘CRICKET’ node and its associated player roles. If you could provide more context or details about this graph, I would be happy to try and help further.
+2025-08-14 10:55:08.0209 - INFO - graphrag.cli.query - Local Search Response:
+I don’t have information on a specific graph with a ‘CRICKET’ node and its associated player roles. If you could provide more context or details about this graph, I would be happy to try and help further.
+2025-08-14 10:57:07.0086 - INFO - graphrag.cli.query - Global Search Response:
+**Fundamental Player Roles Connected to CRICKET Node**
+======================================================
+
+Based on the analyst reports, there are three key player roles that are directly connected to the central 'CRICKET' node:
+
+### 1. UMPIRE
+----------------
+
+The UMPIRE plays a vital role in maintaining the integrity of the game by ensuring that all rules are adhered to fairly and consistently [Data: Reports (29, 39)]. They are directly connected to the CRICKET node through various relationships.
+
+### 2. SCORER
+-------------
+
+The SCORER is responsible for recording the runs and dismissals during the game, which is directly related to the CRICKET node [Data: Reports (57, 59)].
+
+### 3. CAPTAIN
+--------------
+
+The CAPTAIN is the leader of a cricket team, responsible for making strategic decisions and maintaining the integrity of the game [Data: Reports (51)]. They are directly connected to the CRICKET node through various relationships.
+
+These three roles are fundamental to the game of cricket and play critical roles in ensuring its smooth conduct.
+2025-08-14 10:58:30.0591 - INFO - graphrag.cli.index - Logging enabled at D:\Agentic_RAG\ragtest\logs\logs.txt
+2025-08-14 10:58:32.0210 - INFO - graphrag.index.validate_config - LLM Config Params Validated
+2025-08-14 10:58:33.0177 - INFO - graphrag.index.validate_config - Embedding LLM Config Params Validated
+2025-08-14 10:58:33.0177 - INFO - graphrag.cli.index - Starting pipeline run. False
+2025-08-14 10:58:33.0178 - INFO - graphrag.cli.index - Using default configuration: {
+    "root_dir": "D:\\Agentic_RAG\\ragtest",
+    "models": {
+        "default_chat_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "openai_chat",
+            "model": "llama3.1",
+            "encoding_model": "cl100k_base",
+            "api_base": "https://517d7909d860.ngrok-free.app/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": true,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "retry_strategy": "native",
+            "max_retries": 10,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 25,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        },
+        "default_embedding_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "openai_embedding",
+            "model": "nomic-embed-text",
+            "encoding_model": "cl100k_base",
+            "api_base": "https://517d7909d860.ngrok-free.app/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": true,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "retry_strategy": "native",
+            "max_retries": 10,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 25,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        }
+    },
+    "input": {
+        "storage": {
+            "type": "file",
+            "base_dir": "D:\\Agentic_RAG\\ragtest\\input",
+            "storage_account_blob_url": null,
+            "cosmosdb_account_url": null
+        },
+        "file_type": "text",
+        "encoding": "utf-8",
+        "file_pattern": ".*\\.txt$",
+        "file_filter": null,
+        "text_column": "text",
+        "title_column": null,
+        "metadata": null
+    },
+    "chunks": {
+        "size": 1200,
+        "overlap": 100,
+        "group_by_columns": [
+            "id"
+        ],
+        "strategy": "tokens",
+        "encoding_model": "cl100k_base",
+        "prepend_metadata": false,
+        "chunk_size_includes_metadata": false
+    },
+    "output": {
+        "type": "file",
+        "base_dir": "D:\\Agentic_RAG\\ragtest\\output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "outputs": null,
+    "update_index_output": {
+        "type": "file",
+        "base_dir": "D:\\Agentic_RAG\\ragtest\\update_output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "cache": {
+        "type": "file",
+        "base_dir": "cache",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "reporting": {
+        "type": "file",
+        "base_dir": "D:\\Agentic_RAG\\ragtest\\logs",
+        "storage_account_blob_url": null
+    },
+    "vector_store": {
+        "default_vector_store": {
+            "type": "lancedb",
+            "db_uri": "D:\\Agentic_RAG\\ragtest\\output\\lancedb",
+            "url": null,
+            "audience": null,
+            "container_name": "==== REDACTED ====",
+            "database_name": null,
+            "overwrite": true
+        }
+    },
+    "workflows": null,
+    "embed_text": {
+        "model_id": "default_embedding_model",
+        "vector_store_id": "default_vector_store",
+        "batch_size": 16,
+        "batch_max_tokens": 8191,
+        "names": [
+            "entity.description",
+            "community.full_content",
+            "text_unit.text"
+        ],
+        "strategy": null
+    },
+    "extract_graph": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_graph.txt",
+        "entity_types": [
+            "organization",
+            "person",
+            "geo",
+            "event"
+        ],
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "summarize_descriptions": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/summarize_descriptions.txt",
+        "max_length": 500,
+        "max_input_tokens": 4000,
+        "strategy": null
+    },
+    "extract_graph_nlp": {
+        "normalize_edge_weights": true,
+        "text_analyzer": {
+            "extractor_type": "regex_english",
+            "model_name": "en_core_web_md",
+            "max_word_length": 15,
+            "word_delimiter": " ",
+            "include_named_entities": true,
+            "exclude_nouns": [
+                "stuff",
+                "thing",
+                "things",
+                "bunch",
+                "bit",
+                "bits",
+                "people",
+                "person",
+                "okay",
+                "hey",
+                "hi",
+                "hello",
+                "laughter",
+                "oh"
+            ],
+            "exclude_entity_tags": [
+                "DATE"
+            ],
+            "exclude_pos_tags": [
+                "DET",
+                "PRON",
+                "INTJ",
+                "X"
+            ],
+            "noun_phrase_tags": [
+                "PROPN",
+                "NOUNS"
+            ],
+            "noun_phrase_grammars": {
+                "PROPN,PROPN": "PROPN",
+                "NOUN,NOUN": "NOUNS",
+                "NOUNS,NOUN": "NOUNS",
+                "ADJ,ADJ": "ADJ",
+                "ADJ,NOUN": "NOUNS"
+            }
+        },
+        "concurrent_requests": 25
+    },
+    "prune_graph": {
+        "min_node_freq": 2,
+        "max_node_freq_std": null,
+        "min_node_degree": 1,
+        "max_node_degree_std": null,
+        "min_edge_weight_pct": 40.0,
+        "remove_ego_nodes": true,
+        "lcc_only": false
+    },
+    "cluster_graph": {
+        "max_cluster_size": 10,
+        "use_lcc": true,
+        "seed": 3735928559
+    },
+    "extract_claims": {
+        "enabled": false,
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_claims.txt",
+        "description": "Any claims or facts that could be relevant to information discovery.",
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "community_reports": {
+        "model_id": "default_chat_model",
+        "graph_prompt": "prompts/community_report_graph.txt",
+        "text_prompt": "prompts/community_report_text.txt",
+        "max_length": 2000,
+        "max_input_length": 8000,
+        "strategy": null
+    },
+    "embed_graph": {
+        "enabled": false,
+        "dimensions": 1536,
+        "num_walks": 10,
+        "walk_length": 40,
+        "window_size": 2,
+        "iterations": 3,
+        "random_seed": 597832,
+        "use_lcc": true
+    },
+    "umap": {
+        "enabled": false
+    },
+    "snapshots": {
+        "embeddings": false,
+        "graphml": true,
+        "raw_graph": false
+    },
+    "local_search": {
+        "prompt": "prompts/local_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "text_unit_prop": 0.5,
+        "community_prop": 0.15,
+        "conversation_history_max_turns": 5,
+        "top_k_entities": 10,
+        "top_k_relationships": 10,
+        "max_context_tokens": 12000
+    },
+    "global_search": {
+        "map_prompt": "prompts/global_search_map_system_prompt.txt",
+        "reduce_prompt": "prompts/global_search_reduce_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "knowledge_prompt": "prompts/global_search_knowledge_system_prompt.txt",
+        "max_context_tokens": 12000,
+        "data_max_tokens": 12000,
+        "map_max_length": 1000,
+        "reduce_max_length": 2000,
+        "dynamic_search_threshold": 1,
+        "dynamic_search_keep_parent": false,
+        "dynamic_search_num_repeats": 1,
+        "dynamic_search_use_summary": false,
+        "dynamic_search_max_level": 2
+    },
+    "drift_search": {
+        "prompt": "prompts/drift_search_system_prompt.txt",
+        "reduce_prompt": "prompts/drift_search_reduce_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "data_max_tokens": 12000,
+        "reduce_max_tokens": null,
+        "reduce_temperature": 0,
+        "reduce_max_completion_tokens": null,
+        "concurrency": 32,
+        "drift_k_followups": 20,
+        "primer_folds": 5,
+        "primer_llm_max_tokens": 12000,
+        "n_depth": 3,
+        "local_search_text_unit_prop": 0.9,
+        "local_search_community_prop": 0.1,
+        "local_search_top_k_mapped_entities": 10,
+        "local_search_top_k_relationships": 10,
+        "local_search_max_data_tokens": 12000,
+        "local_search_temperature": 0,
+        "local_search_top_p": 1,
+        "local_search_n": 1,
+        "local_search_llm_max_gen_tokens": null,
+        "local_search_llm_max_gen_completion_tokens": null
+    },
+    "basic_search": {
+        "prompt": "prompts/basic_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "k": 10,
+        "max_context_tokens": 12000
+    }
+}
+2025-08-14 10:58:33.0182 - INFO - graphrag.api.index - Initializing indexing pipeline...
+2025-08-14 10:58:33.0183 - INFO - graphrag.index.workflows.factory - Creating pipeline with workflows: ['load_input_documents', 'create_base_text_units', 'create_final_documents', 'extract_graph', 'finalize_graph', 'extract_covariates', 'create_communities', 'create_final_text_units', 'create_community_reports', 'generate_text_embeddings']
+2025-08-14 10:58:33.0183 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at D:\Agentic_RAG\ragtest\input
+2025-08-14 10:58:33.0183 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at D:\Agentic_RAG\ragtest\output
+2025-08-14 10:58:33.0187 - INFO - graphrag.index.run.run_pipeline - Running standard indexing.
+2025-08-14 10:58:33.0192 - INFO - graphrag.index.run.run_pipeline - Executing pipeline...
+2025-08-14 10:58:33.0193 - INFO - graphrag.index.input.factory - loading input from root_dir=D:\Agentic_RAG\ragtest\input
+2025-08-14 10:58:33.0193 - INFO - graphrag.index.input.factory - Loading Input InputFileType.text
+2025-08-14 10:58:33.0194 - INFO - graphrag.storage.file_pipeline_storage - search D:\Agentic_RAG\ragtest\input for files matching .*\.txt$
+2025-08-14 10:58:33.0212 - INFO - graphrag.index.input.util - Found 1 InputFileType.text files, loading 1
+2025-08-14 10:58:33.0213 - INFO - graphrag.index.input.util - Total number of unfiltered InputFileType.text rows: 1
+2025-08-14 10:58:33.0213 - INFO - graphrag.index.workflows.load_input_documents - Final # of rows loaded: 1
+2025-08-14 10:58:33.0241 - INFO - graphrag.api.index - Workflow load_input_documents completed successfully
+2025-08-14 10:58:33.0254 - INFO - graphrag.index.workflows.create_base_text_units - Workflow started: create_base_text_units
+2025-08-14 10:58:33.0255 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-08-14 10:58:33.0277 - INFO - graphrag.index.workflows.create_base_text_units - Starting chunking process for 1 documents
+2025-08-14 10:58:33.0293 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  1/1
+2025-08-14 10:58:33.0310 - INFO - graphrag.index.workflows.create_base_text_units - Workflow completed: create_base_text_units
+2025-08-14 10:58:33.0310 - INFO - graphrag.api.index - Workflow create_base_text_units completed successfully
+2025-08-14 10:58:33.0319 - INFO - graphrag.index.workflows.create_final_documents - Workflow started: create_final_documents
+2025-08-14 10:58:33.0320 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-08-14 10:58:33.0327 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-08-14 10:58:33.0360 - INFO - graphrag.index.workflows.create_final_documents - Workflow completed: create_final_documents
+2025-08-14 10:58:33.0360 - INFO - graphrag.api.index - Workflow create_final_documents completed successfully
+2025-08-14 10:58:33.0366 - INFO - graphrag.index.workflows.extract_graph - Workflow started: extract_graph
+2025-08-14 10:58:33.0367 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-08-14 10:58:33.0661 - INFO - graphrag.logger.progress - extract graph progress: 1/14
+2025-08-14 10:58:33.0662 - INFO - graphrag.logger.progress - extract graph progress: 2/14
+2025-08-14 10:58:33.0663 - INFO - graphrag.logger.progress - extract graph progress: 3/14
+2025-08-14 10:58:33.0664 - INFO - graphrag.logger.progress - extract graph progress: 4/14
+2025-08-14 10:58:33.0665 - INFO - graphrag.logger.progress - extract graph progress: 5/14
+2025-08-14 10:58:33.0666 - INFO - graphrag.logger.progress - extract graph progress: 6/14
+2025-08-14 10:58:33.0667 - INFO - graphrag.logger.progress - extract graph progress: 7/14
+2025-08-14 10:58:33.0668 - INFO - graphrag.logger.progress - extract graph progress: 8/14
+2025-08-14 10:58:33.0669 - INFO - graphrag.logger.progress - extract graph progress: 9/14
+2025-08-14 10:58:33.0670 - INFO - graphrag.logger.progress - extract graph progress: 10/14
+2025-08-14 10:58:33.0671 - INFO - graphrag.logger.progress - extract graph progress: 11/14
+2025-08-14 10:58:33.0672 - INFO - graphrag.logger.progress - extract graph progress: 12/14
+2025-08-14 10:58:33.0673 - INFO - graphrag.logger.progress - extract graph progress: 13/14
+2025-08-14 10:58:33.0673 - INFO - graphrag.logger.progress - extract graph progress: 14/14
+2025-08-14 10:58:33.0914 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 1/241
+2025-08-14 10:58:33.0915 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 2/241
+2025-08-14 10:58:33.0915 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 3/241
+2025-08-14 10:58:33.0916 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 4/241
+2025-08-14 10:58:33.0916 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 5/241
+2025-08-14 10:58:33.0916 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 6/241
+2025-08-14 10:58:33.0917 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 7/241
+2025-08-14 10:58:33.0917 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 8/241
+2025-08-14 10:58:33.0917 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 9/241
+2025-08-14 10:58:33.0917 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 10/241
+2025-08-14 10:58:33.0917 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 11/241
+2025-08-14 10:58:33.0918 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 12/241
+2025-08-14 10:58:33.0918 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 13/241
+2025-08-14 10:58:33.0918 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 14/241
+2025-08-14 10:58:33.0918 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 15/241
+2025-08-14 10:58:33.0918 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 16/241
+2025-08-14 10:58:33.0918 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 17/241
+2025-08-14 10:58:33.0919 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 18/241
+2025-08-14 10:58:33.0919 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 19/241
+2025-08-14 10:58:33.0919 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 20/241
+2025-08-14 10:58:33.0919 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 21/241
+2025-08-14 10:58:33.0919 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 22/241
+2025-08-14 10:58:33.0919 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 23/241
+2025-08-14 10:58:33.0920 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 24/241
+2025-08-14 10:58:33.0920 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 25/241
+2025-08-14 10:58:33.0920 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 26/241
+2025-08-14 10:58:33.0920 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 27/241
+2025-08-14 10:58:33.0920 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 28/241
+2025-08-14 10:58:33.0921 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 29/241
+2025-08-14 10:58:33.0921 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 30/241
+2025-08-14 10:58:33.0921 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 31/241
+2025-08-14 10:58:33.0922 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 32/241
+2025-08-14 10:58:33.0922 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 33/241
+2025-08-14 10:58:33.0923 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 34/241
+2025-08-14 10:58:33.0923 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 35/241
+2025-08-14 10:58:33.0923 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 36/241
+2025-08-14 10:58:33.0923 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 37/241
+2025-08-14 10:58:33.0923 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 38/241
+2025-08-14 10:58:33.0923 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 39/241
+2025-08-14 10:58:33.0924 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 40/241
+2025-08-14 10:58:33.0924 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 41/241
+2025-08-14 10:58:33.0924 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 42/241
+2025-08-14 10:58:33.0924 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 43/241
+2025-08-14 10:58:33.0925 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 44/241
+2025-08-14 10:58:33.0926 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 45/241
+2025-08-14 10:58:33.0926 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 46/241
+2025-08-14 10:58:33.0927 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 47/241
+2025-08-14 10:58:33.0927 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 48/241
+2025-08-14 10:58:33.0927 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 49/241
+2025-08-14 10:58:33.0928 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 50/241
+2025-08-14 10:58:33.0928 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 51/241
+2025-08-14 10:58:33.0930 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 52/241
+2025-08-14 10:58:33.0930 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 53/241
+2025-08-14 10:58:33.0931 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 54/241
+2025-08-14 10:58:33.0931 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 55/241
+2025-08-14 10:58:33.0931 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 56/241
+2025-08-14 10:58:33.0931 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 57/241
+2025-08-14 10:58:33.0932 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 58/241
+2025-08-14 10:58:33.0932 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 59/241
+2025-08-14 10:58:33.0932 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 60/241
+2025-08-14 10:58:33.0932 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 61/241
+2025-08-14 10:58:33.0933 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 62/241
+2025-08-14 10:58:33.0933 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 63/241
+2025-08-14 10:58:33.0933 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 64/241
+2025-08-14 10:58:33.0933 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 65/241
+2025-08-14 10:58:33.0933 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 66/241
+2025-08-14 10:58:33.0933 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 67/241
+2025-08-14 10:58:33.0933 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 68/241
+2025-08-14 10:58:33.0933 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 69/241
+2025-08-14 10:58:33.0933 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 70/241
+2025-08-14 10:58:33.0934 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 71/241
+2025-08-14 10:58:33.0934 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 72/241
+2025-08-14 10:58:33.0934 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 73/241
+2025-08-14 10:58:33.0934 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 74/241
+2025-08-14 10:58:33.0934 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 75/241
+2025-08-14 10:58:33.0934 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 76/241
+2025-08-14 10:58:33.0935 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 77/241
+2025-08-14 10:58:33.0935 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 78/241
+2025-08-14 10:58:33.0935 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 79/241
+2025-08-14 10:58:33.0935 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 80/241
+2025-08-14 10:58:33.0935 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 81/241
+2025-08-14 10:58:33.0935 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 82/241
+2025-08-14 10:58:33.0935 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 83/241
+2025-08-14 10:58:33.0936 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 84/241
+2025-08-14 10:58:33.0936 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 85/241
+2025-08-14 10:58:33.0936 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 86/241
+2025-08-14 10:58:33.0937 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 87/241
+2025-08-14 10:58:33.0937 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 88/241
+2025-08-14 10:58:33.0937 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 89/241
+2025-08-14 10:58:33.0937 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 90/241
+2025-08-14 10:58:33.0937 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 91/241
+2025-08-14 10:58:33.0937 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 92/241
+2025-08-14 10:58:33.0938 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 93/241
+2025-08-14 10:58:33.0938 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 94/241
+2025-08-14 10:58:33.0938 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 95/241
+2025-08-14 10:58:33.0938 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 96/241
+2025-08-14 10:58:33.0938 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 97/241
+2025-08-14 10:58:33.0938 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 98/241
+2025-08-14 10:58:33.0939 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 99/241
+2025-08-14 10:58:33.0939 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 100/241
+2025-08-14 10:58:33.0939 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 101/241
+2025-08-14 10:58:33.0939 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 102/241
+2025-08-14 10:58:33.0939 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 103/241
+2025-08-14 10:58:33.0939 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 104/241
+2025-08-14 10:58:33.0939 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 105/241
+2025-08-14 10:58:33.0939 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 106/241
+2025-08-14 10:58:33.0939 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 107/241
+2025-08-14 10:58:33.0939 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 108/241
+2025-08-14 10:58:33.0940 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 109/241
+2025-08-14 10:58:33.0940 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 110/241
+2025-08-14 10:58:33.0940 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 111/241
+2025-08-14 10:58:33.0940 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 112/241
+2025-08-14 10:58:33.0940 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 113/241
+2025-08-14 10:58:33.0940 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 114/241
+2025-08-14 10:58:33.0940 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 115/241
+2025-08-14 10:58:33.0940 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 116/241
+2025-08-14 10:58:33.0941 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 117/241
+2025-08-14 10:58:33.0941 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 118/241
+2025-08-14 10:58:33.0941 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 119/241
+2025-08-14 10:58:33.0941 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 120/241
+2025-08-14 10:58:33.0941 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 121/241
+2025-08-14 10:58:33.0942 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 122/241
+2025-08-14 10:58:33.0943 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 123/241
+2025-08-14 10:58:33.0943 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 124/241
+2025-08-14 10:58:33.0943 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 125/241
+2025-08-14 10:58:33.0943 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 126/241
+2025-08-14 10:58:33.0944 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 127/241
+2025-08-14 10:58:33.0944 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 128/241
+2025-08-14 10:58:33.0945 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 129/241
+2025-08-14 10:58:33.0945 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 130/241
+2025-08-14 10:58:33.0946 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 131/241
+2025-08-14 10:58:33.0947 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 132/241
+2025-08-14 10:58:33.0947 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 133/241
+2025-08-14 10:58:33.0947 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 134/241
+2025-08-14 10:58:33.0948 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 135/241
+2025-08-14 10:58:33.0948 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 136/241
+2025-08-14 10:58:33.0972 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 137/241
+2025-08-14 10:58:33.0972 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 138/241
+2025-08-14 10:58:33.0972 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 139/241
+2025-08-14 10:58:33.0973 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 140/241
+2025-08-14 10:58:33.0973 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 141/241
+2025-08-14 10:58:33.0973 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 142/241
+2025-08-14 10:58:33.0974 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 143/241
+2025-08-14 10:58:33.0974 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 144/241
+2025-08-14 10:58:33.0974 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 145/241
+2025-08-14 10:58:33.0975 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 146/241
+2025-08-14 10:58:33.0975 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 147/241
+2025-08-14 10:58:33.0976 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 148/241
+2025-08-14 10:58:33.0976 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 149/241
+2025-08-14 10:58:33.0977 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 150/241
+2025-08-14 10:58:33.0977 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 151/241
+2025-08-14 10:58:33.0979 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 152/241
+2025-08-14 10:58:33.0979 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 153/241
+2025-08-14 10:58:33.0979 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 154/241
+2025-08-14 10:58:33.0979 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 155/241
+2025-08-14 10:58:33.0979 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 156/241
+2025-08-14 10:58:33.0979 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 157/241
+2025-08-14 10:58:33.0980 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 158/241
+2025-08-14 10:58:33.0980 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 159/241
+2025-08-14 10:58:33.0980 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 160/241
+2025-08-14 10:58:33.0980 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 161/241
+2025-08-14 10:58:33.0980 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 162/241
+2025-08-14 10:58:33.0980 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 163/241
+2025-08-14 10:58:33.0980 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 164/241
+2025-08-14 10:58:33.0980 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 165/241
+2025-08-14 10:58:33.0980 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 166/241
+2025-08-14 10:58:33.0980 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 167/241
+2025-08-14 10:58:33.0980 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 168/241
+2025-08-14 10:58:33.0981 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 169/241
+2025-08-14 10:58:33.0981 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 170/241
+2025-08-14 10:58:33.0981 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 171/241
+2025-08-14 10:58:33.0981 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 172/241
+2025-08-14 10:58:33.0981 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 173/241
+2025-08-14 10:58:33.0982 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 174/241
+2025-08-14 10:58:33.0982 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 175/241
+2025-08-14 10:58:33.0982 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 176/241
+2025-08-14 10:58:33.0982 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 177/241
+2025-08-14 10:58:33.0982 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 178/241
+2025-08-14 10:58:33.0982 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 179/241
+2025-08-14 10:58:33.0982 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 180/241
+2025-08-14 10:58:33.0982 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 181/241
+2025-08-14 10:58:33.0983 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 182/241
+2025-08-14 10:58:33.0983 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 183/241
+2025-08-14 10:58:33.0983 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 184/241
+2025-08-14 10:58:33.0983 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 185/241
+2025-08-14 10:58:33.0984 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 186/241
+2025-08-14 10:58:33.0984 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 187/241
+2025-08-14 10:58:33.0984 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 188/241
+2025-08-14 10:58:33.0984 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 189/241
+2025-08-14 10:58:33.0985 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 190/241
+2025-08-14 10:58:33.0985 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 191/241
+2025-08-14 10:58:33.0985 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 192/241
+2025-08-14 10:58:33.0985 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 193/241
+2025-08-14 10:58:33.0985 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 194/241
+2025-08-14 10:58:33.0986 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 195/241
+2025-08-14 10:58:33.0986 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 196/241
+2025-08-14 10:58:33.0986 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 197/241
+2025-08-14 10:58:33.0986 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 198/241
+2025-08-14 10:58:33.0986 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 199/241
+2025-08-14 10:58:33.0986 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 200/241
+2025-08-14 10:58:33.0986 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 201/241
+2025-08-14 10:58:33.0987 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 202/241
+2025-08-14 10:58:33.0987 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 203/241
+2025-08-14 10:58:33.0987 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 204/241
+2025-08-14 10:58:33.0987 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 205/241
+2025-08-14 10:58:33.0987 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 206/241
+2025-08-14 10:58:33.0987 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 207/241
+2025-08-14 10:58:33.0987 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 208/241
+2025-08-14 10:58:33.0987 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 209/241
+2025-08-14 10:58:33.0987 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 210/241
+2025-08-14 10:58:33.0988 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 211/241
+2025-08-14 10:58:33.0988 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 212/241
+2025-08-14 10:58:33.0988 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 213/241
+2025-08-14 10:58:33.0988 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 214/241
+2025-08-14 10:58:33.0988 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 215/241
+2025-08-14 10:58:33.0988 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 216/241
+2025-08-14 10:58:33.0988 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 217/241
+2025-08-14 10:58:33.0988 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 218/241
+2025-08-14 10:58:33.0988 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 219/241
+2025-08-14 10:58:33.0988 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 220/241
+2025-08-14 10:58:33.0989 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 221/241
+2025-08-14 10:58:33.0989 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 222/241
+2025-08-14 10:58:33.0989 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 223/241
+2025-08-14 10:58:33.0989 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 224/241
+2025-08-14 10:58:33.0989 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 225/241
+2025-08-14 10:58:33.0989 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 226/241
+2025-08-14 10:58:33.0989 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 227/241
+2025-08-14 10:58:33.0989 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 228/241
+2025-08-14 10:58:33.0989 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 229/241
+2025-08-14 10:58:33.0990 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 230/241
+2025-08-14 10:58:33.0990 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 231/241
+2025-08-14 10:58:33.0990 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 232/241
+2025-08-14 10:58:33.0990 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 233/241
+2025-08-14 10:58:33.0990 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 234/241
+2025-08-14 10:58:33.0990 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 235/241
+2025-08-14 10:58:33.0991 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 236/241
+2025-08-14 10:58:33.0991 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 237/241
+2025-08-14 10:58:33.0991 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 238/241
+2025-08-14 10:58:33.0991 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 239/241
+2025-08-14 10:58:34.0003 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 240/241
+2025-08-14 10:58:34.0003 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 241/241
+2025-08-14 10:58:34.0021 - INFO - graphrag.index.workflows.extract_graph - Workflow completed: extract_graph
+2025-08-14 10:58:34.0021 - INFO - graphrag.api.index - Workflow extract_graph completed successfully
+2025-08-14 10:58:34.0033 - INFO - graphrag.index.workflows.finalize_graph - Workflow started: finalize_graph
+2025-08-14 10:58:34.0033 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-14 10:58:34.0056 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-14 10:58:34.0133 - INFO - graphrag.index.workflows.finalize_graph - Workflow completed: finalize_graph
+2025-08-14 10:58:34.0134 - INFO - graphrag.api.index - Workflow finalize_graph completed successfully
+2025-08-14 10:58:34.0146 - INFO - graphrag.index.workflows.extract_covariates - Workflow started: extract_covariates
+2025-08-14 10:58:34.0147 - INFO - graphrag.index.workflows.extract_covariates - Workflow completed: extract_covariates
+2025-08-14 10:58:34.0147 - INFO - graphrag.api.index - Workflow extract_covariates completed successfully
+2025-08-14 10:58:34.0147 - INFO - graphrag.index.workflows.create_communities - Workflow started: create_communities
+2025-08-14 10:58:34.0148 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-14 10:58:34.0170 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-14 10:58:34.0230 - INFO - graphrag.index.workflows.create_communities - Workflow completed: create_communities
+2025-08-14 10:58:34.0231 - INFO - graphrag.api.index - Workflow create_communities completed successfully
+2025-08-14 10:58:34.0237 - INFO - graphrag.index.workflows.create_final_text_units - Workflow started: create_final_text_units
+2025-08-14 10:58:34.0238 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-08-14 10:58:34.0242 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-14 10:58:34.0246 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-14 10:58:34.0270 - INFO - graphrag.index.workflows.create_final_text_units - Workflow completed: create_final_text_units
+2025-08-14 10:58:34.0271 - INFO - graphrag.api.index - Workflow create_final_text_units completed successfully
+2025-08-14 10:58:34.0281 - INFO - graphrag.index.workflows.create_community_reports - Workflow started: create_community_reports
+2025-08-14 10:58:34.0281 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-14 10:58:34.0285 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-14 10:58:34.0289 - INFO - graphrag.utils.storage - reading table from storage: communities.parquet
+2025-08-14 10:58:34.0344 - INFO - graphrag.index.operations.summarize_communities.graph_context.context_builder - Number of nodes at level=0 => 20
+2025-08-14 10:58:34.0588 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 1/3
+2025-08-14 10:58:34.0589 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 2/3
+2025-08-14 10:58:34.0589 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 3/3
+2025-08-14 10:58:34.0597 - INFO - graphrag.index.workflows.create_community_reports - Workflow completed: create_community_reports
+2025-08-14 10:58:34.0597 - INFO - graphrag.api.index - Workflow create_community_reports completed successfully
+2025-08-14 10:58:34.0605 - INFO - graphrag.index.workflows.generate_text_embeddings - Workflow started: generate_text_embeddings
+2025-08-14 10:58:34.0606 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-08-14 10:58:34.0628 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-08-14 10:58:34.0637 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-08-14 10:58:34.0664 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-08-14 10:58:34.0673 - INFO - graphrag.utils.storage - reading table from storage: community_reports.parquet
+2025-08-14 10:58:34.0703 - INFO - graphrag.index.workflows.generate_text_embeddings - Creating embeddings
+2025-08-14 10:58:34.0703 - INFO - graphrag.index.operations.embed_text.embed_text - using vector store lancedb with container_name default for embedding entity.description: default-entity-description
+2025-08-14 10:58:34.0734 - INFO - graphrag.index.operations.embed_text.embed_text - uploading text embeddings batch 1/1 of size 500 to vector store
+2025-08-14 10:58:34.0927 - INFO - graphrag.index.operations.embed_text.strategies.openai - embedding 141 inputs via 141 snippets using 9 batches. max_batch_size=16, batch_max_tokens=8191
+2025-08-14 10:58:34.0957 - INFO - graphrag.logger.progress - generate embeddings progress: 1/9
+2025-08-14 10:58:34.0960 - INFO - graphrag.logger.progress - generate embeddings progress: 2/9
+2025-08-14 10:58:34.0962 - INFO - graphrag.logger.progress - generate embeddings progress: 3/9
+2025-08-14 10:58:34.0965 - INFO - graphrag.logger.progress - generate embeddings progress: 4/9
+2025-08-14 10:58:34.0967 - INFO - graphrag.logger.progress - generate embeddings progress: 5/9
+2025-08-14 10:58:34.0971 - INFO - graphrag.logger.progress - generate embeddings progress: 6/9
+2025-08-14 10:58:34.0974 - INFO - graphrag.logger.progress - generate embeddings progress: 7/9
+2025-08-14 10:58:34.0977 - INFO - graphrag.logger.progress - generate embeddings progress: 8/9
+2025-08-14 10:58:37.0311 - INFO - graphrag.logger.progress - generate embeddings progress: 9/9
+2025-08-14 10:58:37.0450 - INFO - graphrag.index.operations.embed_text.embed_text - using vector store lancedb with container_name default for embedding community.full_content: default-community-full_content
+2025-08-14 10:58:37.0466 - INFO - graphrag.index.operations.embed_text.embed_text - uploading text embeddings batch 1/1 of size 500 to vector store
+2025-08-14 10:58:37.0468 - INFO - graphrag.index.operations.embed_text.strategies.openai - embedding 3 inputs via 3 snippets using 1 batches. max_batch_size=16, batch_max_tokens=8191
+2025-08-14 10:58:37.0482 - INFO - graphrag.logger.progress - generate embeddings progress: 1/1
+2025-08-14 10:58:37.0507 - INFO - graphrag.index.operations.embed_text.embed_text - using vector store lancedb with container_name default for embedding text_unit.text: default-text_unit-text
+2025-08-14 10:58:37.0525 - INFO - graphrag.index.operations.embed_text.embed_text - uploading text embeddings batch 1/1 of size 500 to vector store
+2025-08-14 10:58:37.0545 - INFO - graphrag.index.operations.embed_text.strategies.openai - embedding 14 inputs via 14 snippets using 3 batches. max_batch_size=16, batch_max_tokens=8191
+2025-08-14 10:58:37.0558 - INFO - graphrag.logger.progress - generate embeddings progress: 1/3
+2025-08-14 10:58:37.0560 - INFO - graphrag.logger.progress - generate embeddings progress: 2/3
+2025-08-14 10:58:37.0561 - INFO - graphrag.logger.progress - generate embeddings progress: 3/3
+2025-08-14 10:58:37.0580 - INFO - graphrag.index.workflows.generate_text_embeddings - Workflow completed: generate_text_embeddings
+2025-08-14 10:58:37.0580 - INFO - graphrag.api.index - Workflow generate_text_embeddings completed successfully
+2025-08-14 10:58:37.0600 - INFO - graphrag.index.run.run_pipeline - Indexing pipeline complete.
+2025-08-14 10:58:37.0604 - INFO - graphrag.cli.index - All workflows completed successfully.
+2025-08-14 10:59:04.0976 - INFO - graphrag.cli.query - Local Search Response:
+I don’t have information on a specific graph with a ‘CRICKET’ node and its associated player roles. If you could provide more context or details about this graph, I would be happy to try and help further.
+2025-08-14 11:43:35.0809 - INFO - graphrag.cli.query - Local Search Response:
+I don’t have information on a specific graph with a ‘CRICKET’ node and its associated player roles. If you could provide more context or details about this graph, I would be happy to try and help further.
